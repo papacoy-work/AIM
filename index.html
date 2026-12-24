@@ -365,6 +365,9 @@
         // 이걸 해줘야 반응형처럼 된다.
         mySwiper.update();
 
+        // 이미지가 늦게 로드되면 폭이 0으로 남으므로 로드될 때 다시 계산한다.
+        $(".img_slide").on("load", slide_update);
+
         $("#main").on("click", ".play_btn", function (e) {
           console.log("play");
           var o_audio = $(this).closest(".swiper-slide").find("audio").get(0);
